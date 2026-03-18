@@ -1,1 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Forge — Local Text-to-Video Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero card">
+        <div>
+          <p class="eyebrow">HunyuanVideo-inspired local workflow</p>
+          <h1>Motion Forge</h1>
+          <p class="hero-copy">
+            Turn prompts into dynamic, procedural video clips on your own machine. Instead of a static image,
+            this app plans scenes, enriches motion cues, layers depth, animates particles, and exports a playable
+            WebM video fully in-browser.
+          </p>
+          <div class="hero-chips">
+            <span>Prompt planning</span>
+            <span>Temporal motion</span>
+            <span>Camera choreography</span>
+            <span>Local WebM export</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="stat">
+            <strong id="sceneCount">0</strong>
+            <span>planned scenes</span>
+          </div>
+          <div class="stat">
+            <strong id="renderDuration">0s</strong>
+            <span>timeline length</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>offline animation</span>
+          </div>
+        </div>
+      </header>
 
+      <main class="layout">
+        <section class="controls card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">1. Describe your clip</p>
+              <h2>Creative prompt console</h2>
+            </div>
+            <button id="shufflePrompt" class="secondary-button">Surprise me</button>
+          </div>
+
+          <label class="field">
+            <span>Main prompt</span>
+            <textarea id="promptInput" rows="6" placeholder="Example: A neon koi fish swimming through a cyberpunk alley with cinematic rain, glowing signs, slow dolly camera, dreamy atmosphere."></textarea>
+          </label>
+
+          <div class="grid two-up">
+            <label class="field">
+              <span>Visual style</span>
+              <select id="styleSelect"></select>
+            </label>
+            <label class="field">
+              <span>Motion profile</span>
+              <select id="motionSelect"></select>
+            </label>
+            <label class="field">
+              <span>Duration</span>
+              <input id="durationInput" type="range" min="4" max="16" value="8" />
+              <small id="durationLabel">8 seconds</small>
+            </label>
+            <label class="field">
+              <span>Resolution</span>
+              <select id="resolutionSelect">
+                <option value="960x540">960×540</option>
+                <option value="1280x720">1280×720</option>
+                <option value="720x720">720×720</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="planButton" class="secondary-button">Plan scenes</button>
+            <button id="renderButton" class="primary-button">Render dynamic preview</button>
+            <button id="exportButton" class="ghost-button" disabled>Export WebM</button>
+          </div>
+        </section>
+
+        <section class="preview-column">
+          <section class="preview card">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">2. Watch the result</p>
+                <h2>Realtime motion canvas</h2>
+              </div>
+              <div class="badge" id="statusBadge">Idle</div>
+            </div>
+            <canvas id="previewCanvas" width="960" height="540" aria-label="Generated video preview"></canvas>
+            <div class="player-bar">
+              <button id="togglePlayback" class="ghost-button">Pause</button>
+              <div class="progress-track">
+                <div id="progressFill"></div>
+              </div>
+              <span id="timecode">00:00 / 00:08</span>
+            </div>
+          </section>
+
+          <section class="card timeline-card">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">3. Inspect the pipeline</p>
+                <h2>Storyboard + motion plan</h2>
+              </div>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+        </section>
+      </main>
+
+      <section class="analysis-grid">
+        <article class="card info-card">
+          <p class="eyebrow">Prompt enrichment</p>
+          <h3>Semantic expansion</h3>
+          <pre id="enrichedPrompt" class="code-block"></pre>
+        </article>
+        <article class="card info-card">
+          <p class="eyebrow">Render diagnostics</p>
+          <h3>Generation notes</h3>
+          <ul id="diagnostics" class="diagnostics"></ul>
+        </article>
+      </section>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
